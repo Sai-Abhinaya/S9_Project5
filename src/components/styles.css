@@ -1,0 +1,182 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Full-screen body */
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #121212; /* Dark background */
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Page container fills full viewport */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertical center */
+  align-items: center;     /* horizontal center */
+  text-align: center;
+  width: 100%;
+  padding: 2rem;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* Navbar links */
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  background: #ff4757;
+  color: #000;
+}
+
+.nav-link.active {
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+  color: #000;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: calc(100vh - 80px); /* account for navbar height */
+  padding: 3rem 2rem;
+}
+
+/* Titles */
+h1, .main-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Paragraphs */
+p, .subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  max-width: 800px;
+  margin-bottom: 1rem;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Contact card */
+.contact-card {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  margin-top: 2rem;
+  background: rgba(255,255,255,0.05);
+  padding: 2rem;
+  border-radius: 20px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Profile image */
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff6b6b;
+}
+
+/* Profile info */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+  color: #fff;
+  flex: 1;
+}
+
+.info-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.label {
+  font-weight: 700;
+  min-width: 80px;
+  opacity: 0.9;
+}
+
+.value {
+  flex: 1;
+  opacity: 0.95;
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content > * {
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+  animation-fill-mode: both;
+}
+
+.content h1 { animation-delay: 0.1s; }
+.content p { animation-delay: 0.3s; }
+.contact-card { animation-delay: 0.5s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1rem;
+  }
+  
+  .nav-link {
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+  }
+
+  .contact-card {
+    flex-direction: column;
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+  }
+}
+
